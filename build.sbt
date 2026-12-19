@@ -73,7 +73,7 @@ val buildSettings = Seq(
     "org.specs2"                   %% "specs2-mock"                        % specs2V                                 % "test",
     "org.specs2"                   %% "specs2-junit"                       % specs2V                                 % "test",
     "org.specs2"                   %% "specs2-scalacheck"                  % specs2V                                 % "test",
-    "org.mockito"                  %% "mockito-scala"                      % "2.2.3"                                % "test",
+    "org.mockito"                  %% "mockito-scala"                      % "2.2.4"                                % "test",
     "org.scalaz" 		               %% "scalaz-core"						             % "7.3.6", // ### Scala 3
     //use scala logging to log outside of the actor system
     "com.typesafe.scala-logging"   %% "scala-logging"				               % "3.9.6", // ### Scala 3
@@ -82,12 +82,12 @@ val buildSettings = Seq(
     "org.scalikejdbc"              %% "scalikejdbc-test"                   % scalalikeV                              % "test", // ### Scala 3
     "org.scalikejdbc" 	           %% "scalikejdbc-syntax-support-macro"   % scalalikeV, // ### Scala 3
     "org.scalikejdbc" 	           %% "scalikejdbc-joda-time"              % scalalikeV, // ### Scala 3
-    "com.github.jasync-sql"        %  "jasync-mysql"                       % "2.2.+",
+    "com.github.jasync-sql"        %  "jasync-mysql"                       % "2.3.0",
     "com.h2database"               %  "h2"                                 % "2.3.232"                               % "test",
     "org.testcontainers"           %  "mariadb"                            % testContainersVersion                   % "test",
     "io.findify"                   %% "s3mock"                             % "0.2.6"                                 % "test",
     "ch.qos.logback"  	           %  "logback-classic"    		  		       % "1.5.25",
-    "org.mariadb.jdbc"	           %  "mariadb-java-client"                % "3.5.7",
+    "org.mariadb.jdbc"	           %  "mariadb-java-client"                % "3.5.11",
     "com.mysql"	                   %  "mysql-connector-j"                  % "9.7.0",
     // Libreoffice document API
     "org.odftoolkit"               %  "simple-odf"					               % "0.9.0" withSources(),
@@ -107,8 +107,8 @@ val buildSettings = Seq(
     "io.nayuki"                    %  "qrcodegen"                          % "1.8.0",
     "org.apache.pdfbox"            %  "pdfbox"                             % "2.0.35",
     "org.apache.pdfbox"            %  "pdfbox-parent"                      % "2.0.35" pomOnly(),
-    "org.apache.xmlgraphics"       %  "batik-transcoder"                   % "1.19",
-    "org.apache.xmlgraphics"       %  "batik-codec"                        % "1.19",
+    "org.apache.xmlgraphics"       %  "batik-transcoder"                   % "1.20",
+    "org.apache.xmlgraphics"       %  "batik-codec"                        % "1.20",
     "com.tegonal"                  %% "cf-env-config-loader"               % "1.1.2", // ### NO Scala 3, NO Scala 2.13
     "com.eatthepath"               %  "java-otp"                           % "0.4.0",
     "org.apache.pdfbox"            %  "pdfbox-tools"                       % "2.0.35"
@@ -121,7 +121,7 @@ val buildSettings = Seq(
     "io.netty" % "netty-handler" % "4.2.17.Final",
     "org.apache.jena" % "jena-core" % "5.6.0",
     "com.google.protobuf" % "protobuf-java" % "4.37.0",
-    "com.google.guava" % "guava" % "33.5.0-jre",
+    "com.google.guava" % "guava" % "33.8.0-jre",
     "commons-beanutils" % "commons-beanutils" %  "1.11.0"
 )
 )
