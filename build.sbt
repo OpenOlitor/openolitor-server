@@ -1,4 +1,4 @@
-scalaVersion := "2.13.16"
+scalaVersion := "2.13.18"
 
 enablePlugins(JavaServerAppPackaging)
 enablePlugins(DockerPlugin)
@@ -43,8 +43,8 @@ val buildSettings = Seq(
   .setPreference(DanglingCloseParenthesis, Force)
   .setPreference(AlignSingleLineCaseStatements, true),
   version := "2.6.48",
-  scalaVersion := "2.13.16",
-  crossScalaVersions := Seq("2.13.8", "2.13.16"),
+  scalaVersion := "2.13.18",
+  crossScalaVersions := Seq("2.13.8", "2.13.18"),
   resolvers ++= Resolver.sonatypeOssRepos("snapshots"),
   resolvers ++= Resolver.sonatypeOssRepos("releases"),
   resolvers += "Sonatype Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots/",
@@ -54,7 +54,7 @@ val buildSettings = Seq(
 
   libraryDependencies ++= {
   Seq(
-    "org.scala-lang.modules"       %% "scala-xml"                          % "2.4.0",
+    "org.scala-lang.modules"       %% "scala-xml"                          % "2.5.0",
     "javax.xml.bind"               %  "jaxb-api"                           % "2.3.1",
     "com.typesafe.akka"            %% "akka-http"                          % akkaHttpVersion,
     "com.typesafe.akka"            %% "akka-http-caching"                  % akkaHttpVersion,
@@ -83,12 +83,12 @@ val buildSettings = Seq(
     "org.scalikejdbc" 	           %% "scalikejdbc-syntax-support-macro"   % scalalikeV, // ### Scala 3
     "org.scalikejdbc" 	           %% "scalikejdbc-joda-time"              % scalalikeV, // ### Scala 3
     "com.github.jasync-sql"        %  "jasync-mysql"                       % "2.3.0",
-    "com.h2database"               %  "h2"                                 % "2.3.232"                               % "test",
+    "com.h2database"               %  "h2"                                 % "2.6.260"                               % "test",
     "org.testcontainers"           %  "mariadb"                            % testContainersVersion                   % "test",
     "io.findify"                   %% "s3mock"                             % "0.2.6"                                 % "test",
     "ch.qos.logback"  	           %  "logback-classic"    		  		       % "1.5.25",
-    "org.mariadb.jdbc"	           %  "mariadb-java-client"                % "3.5.11",
-    "com.mysql"	                   %  "mysql-connector-j"                  % "9.7.0",
+    "org.mariadb.jdbc"	           %  "mariadb-java-client"                % "4.0.0",
+    "com.mysql"	                   %  "mysql-connector-j"                  % "26.10.0",
     // Libreoffice document API
     "org.odftoolkit"               %  "simple-odf"					               % "0.9.0" withSources(),
     "com.scalapenos"               %% "stamina-json"                       % "0.1.6", // ### NO Scala 3
@@ -97,12 +97,12 @@ val buildSettings = Seq(
     "com.amazonaws"                %  "aws-java-sdk-s3"                    % "1.12.797",
     "de.svenkubiak"                %  "jBCrypt"                            % "0.4.1",
     "com.github.daddykotex"        %% "courier"                            % "3.2.0", // ### Scala 3
-    "com.github.nscala-time"       %% "nscala-time"                        % "2.34.0", // ### Scala 3
+    "com.github.nscala-time"       %% "nscala-time"                        % "3.2.0", // ### Scala 3
     "com.github.blemale"           %% "scaffeine"                          % "5.3.0", // ### Scala 3
     "de.zalando"                   %% "beard"                              % "0.3.3" exclude("ch.qos.logback", "logback-classic") from "https://github.com/OpenOlitor/beard/releases/download/0.3.3/beard_2.13-0.3.3.jar", // ### NO Scala 3, NO Scala 2.13
     // transitive dependencies of legacy de.zalando.beard
     "org.antlr"                    %  "antlr4"                             % "4.8-1",
-    "io.monix"                     %% "monix"                              % "3.4.1", // ### Scala 3
+    "io.monix"                     %% "monix"                              % "3.5.2", // ### Scala 3
     "net.codecrete.qrbill"         %  "qrbill-generator"                   % "3.3.2",
     "io.nayuki"                    %  "qrcodegen"                          % "1.8.0",
     "org.apache.pdfbox"            %  "pdfbox"                             % "2.0.35",
@@ -110,16 +110,16 @@ val buildSettings = Seq(
     "org.apache.xmlgraphics"       %  "batik-transcoder"                   % "1.20",
     "org.apache.xmlgraphics"       %  "batik-codec"                        % "1.20",
     "com.tegonal"                  %% "cf-env-config-loader"               % "1.1.2", // ### NO Scala 3, NO Scala 2.13
-    "com.eatthepath"               %  "java-otp"                           % "0.4.0",
+    "com.eatthepath"               %  "java-otp"                           % "1.0.0",
     "org.apache.pdfbox"            %  "pdfbox-tools"                       % "2.0.35"
   )
 },
   dependencyOverrides ++= Seq(
-    "org.scala-lang.modules" %% "scala-parser-combinators" % "2.4.0",
+    "org.scala-lang.modules" %% "scala-parser-combinators" % "2.5.0",
     "xerces" % "xercesImpl" % "2.12.2",
     "org.apache.commons" % "commons-compress" % "1.28.0",
     "io.netty" % "netty-handler" % "4.2.22.Final",
-    "org.apache.jena" % "jena-core" % "5.6.0",
+    "org.apache.jena" % "jena-core" % "6.4.0",
     "com.google.protobuf" % "protobuf-java" % "4.37.1",
     "com.google.guava" % "guava" % "33.8.0-jre",
     "commons-beanutils" % "commons-beanutils" %  "1.11.0"
