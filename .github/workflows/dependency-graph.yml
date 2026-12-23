@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - prod
+
+permissions:
+  contents: read
+  packages: write
 jobs:
   dependency-graph:
     name: Update Dependency Graph

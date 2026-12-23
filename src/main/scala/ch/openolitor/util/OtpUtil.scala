@@ -23,12 +23,12 @@
 package ch.openolitor.util
 
 import java.nio.charset.StandardCharsets
-import java.security.Key
 import java.time.{ Duration, Instant }
 
 import com.eatthepath.otp.TimeBasedOneTimePasswordGenerator
 import com.eatthepath.otp.TimeBasedOneTimePasswordGenerator.TOTP_ALGORITHM_HMAC_SHA1
 import javax.crypto.KeyGenerator
+import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
 import org.apache.commons.codec.binary.Base32
 
@@ -61,7 +61,7 @@ object OtpUtil {
     slidingWindowTotpCodes(key).contains(code.toInt)
   }
 
-  private def slidingWindowTotpCodes(key: Key) = {
+  private def slidingWindowTotpCodes(key: SecretKey) = {
     val now = Instant.now()
     List(now.minusSeconds(SLIDING_WINDOW_MARGIN), now, now.plusSeconds(SLIDING_WINDOW_MARGIN)).map(instant =>
       Totp.generateOneTimePassword(key, instant))
