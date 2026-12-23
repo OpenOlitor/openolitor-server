@@ -40,7 +40,7 @@ trait WithInMemoryDatabase extends ModifyingSystemConfigReference with BeforeAft
 
   override protected def modifyConfig(): Config = {
     val url = ConfigValueFactory.fromAnyRef(
-      s"${mariaDB.getJdbcUrl.replaceAll("mariadb", "mysql").replaceAll("replace_me", dbName)}?user=tegonal&password=tegonal&autoReconnect=true&sslMode=disable"
+      s"${mariaDB.getJdbcUrl.replaceAll("mariadb", "mysql").replaceAll("replace_me", dbName)}&user=tegonal&password=tegonal&autoReconnect=true"
     )
     val driver = ConfigValueFactory.fromAnyRef("com.mysql.cj.jdbc.Driver")
     val user = ConfigValueFactory.fromAnyRef("tegonal")
@@ -115,6 +115,7 @@ object WithInMemoryDatabase extends ActorTestScope with LazyLogging {
   protected lazy val initSnapshotSql = {
     val mariaDB = new MariaDBContainer("mariadb:10.7")
       .withDatabaseName("replace_me")
+      .withUrlParam("sslMode", "DISABLED")
       .withTmpFs(Collections.singletonMap("/var/lib/mysql", "rw"))
       .withCommand(
         "--character-set-server=utf8mb4",
@@ -145,7 +146,7 @@ object WithInMemoryDatabase extends ActorTestScope with LazyLogging {
   private def executeEvolutions(jdbcUrl: String): Unit = {
     implicit val timeout: Timeout = Timeout(50.seconds)
     implicit val executionContext: ExecutionContext = system.dispatcher
-    val url = ConfigValueFactory.fromAnyRef(s"$jdbcUrl?user=tegonal&password=tegonal&autoReconnect=true&sslMode=disable")
+    val url = ConfigValueFactory.fromAnyRef(s"$jdbcUrl&user=tegonal&password=tegonal&autoReconnect=true")
     val driver = ConfigValueFactory.fromAnyRef("com.mysql.cj.jdbc.Driver")
     val user = ConfigValueFactory.fromAnyRef("tegonal")
     val password = ConfigValueFactory.fromAnyRef("tegonal")

@@ -25,7 +25,7 @@ package ch.openolitor.core.db
 import scalikejdbc._
 
 trait TestDB {
-  val url = "jdbc:h2:mem:test"
+  val url = "jdbc:h2:mem:test;MODE=MySQL"
 
   ConnectionPool.singleton(url, "", "")
   implicit val ctx = MultipleConnectionPoolContext(ConnectionPool.DEFAULT_NAME -> ConnectionPool())

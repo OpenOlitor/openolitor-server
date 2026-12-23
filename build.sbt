@@ -90,7 +90,11 @@ val buildSettings = Seq(
     "org.mariadb.jdbc"	           %  "mariadb-java-client"                % "4.0.0",
     "com.mysql"	                   %  "mysql-connector-j"                  % "26.10.0",
     // Libreoffice document API
-    "org.odftoolkit"               %  "simple-odf"					               % "0.9.0" withSources(),
+    "org.odftoolkit"               %  "simple-odf"					               % "0.9.0" withSources()
+      // strip EOL log4j 1.2.16 + slf4j 1.x binding (declared by jena-iri 0.9.1 via java-rdfa,
+      // but never referenced in jena-iri's bytecode -> safe to exclude)
+      exclude("log4j", "log4j")
+      exclude("org.slf4j", "slf4j-log4j12"),
     "com.scalapenos"               %% "stamina-json"                       % "0.1.6", // ### NO Scala 3
     "net.virtual-void"             %% "json-lenses"                        % "0.6.2",
     // s3
