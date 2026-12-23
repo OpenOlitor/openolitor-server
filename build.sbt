@@ -86,7 +86,7 @@ val buildSettings = Seq(
     "com.h2database"               %  "h2"                                 % "2.6.260"                               % "test",
     "org.testcontainers"           %  "mariadb"                            % testContainersVersion                   % "test",
     "io.findify"                   %% "s3mock"                             % "0.2.6"                                 % "test",
-    "ch.qos.logback"  	           %  "logback-classic"    		  		       % "1.5.25",
+    "ch.qos.logback"  	           %  "logback-classic"    		  		       % "1.5.38",
     "org.mariadb.jdbc"	           %  "mariadb-java-client"                % "4.0.0",
     "com.mysql"	                   %  "mysql-connector-j"                  % "26.10.0",
     // Libreoffice document API
@@ -122,7 +122,15 @@ val buildSettings = Seq(
     "org.apache.jena" % "jena-core" % "6.4.0",
     "com.google.protobuf" % "protobuf-java" % "4.37.1",
     "com.google.guava" % "guava" % "33.8.0-jre",
-    "commons-beanutils" % "commons-beanutils" %  "1.11.0"
+    "commons-beanutils" % "commons-beanutils" %  "1.11.0",
+    // CVE mitigations (transitive, 2026-12-23 OSV scan)
+    "com.fasterxml.jackson.core" % "jackson-core" % "2.21.10",
+    "com.fasterxml.jackson.core" % "jackson-databind" % "2.21.10",
+    "com.fasterxml.jackson.core" % "jackson-annotations" % "2.21",
+    "com.fasterxml.jackson.dataformat" % "jackson-dataformat-cbor" % "2.21.10",
+    "org.bouncycastle" % "bcprov-jdk18on" % "1.87",
+    "org.bouncycastle" % "bcpkix-jdk18on" % "1.87",
+    "org.bouncycastle" % "bcutil-jdk18on" % "1.87"
 )
 )
 
